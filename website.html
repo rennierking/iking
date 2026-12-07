@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ZeroBoost | Sports Car Rental</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <div class="container nav">
+        <a class="logo" href="#home">ZERO<span>BOOST</span></a>
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#cars">Our Cars</a>
+            <a href="#booking">Book a Car</a>
+            <a href="#my-bookings">My Bookings</a>
+            <a href="#about">About Us</a>
+        </nav>
+    </div>
+</header>
+
+<main>
+    <section class="hero" id="home">
+        <div class="container">
+            <div class="hero-content">
+                <div class="eyebrow">Premium Sports Car Rental</div>
+                <h1>DRIVE YOUR <span>DREAM CAR.</span></h1>
+                <p>Experience the road with style and power. Choose your favorite sports car and book your next drive with ZeroBoost.</p>
+                <a href="#cars" class="btn">Explore Cars</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="cars">
+        <div class="container">
+            <div class="section-heading">
+                <div>
+                    <h2>Our Cars</h2>
+                    <p>Choose your favorite sports car.</p>
+                </div>
+            </div>
+            <div class="car-grid" id="carGrid"></div>
+        </div>
+    </section>
+
+    <section id="booking">
+        <div class="container">
+            <div class="section-heading">
+                <div>
+                    <h2>Book a Car</h2>
+                    <p>Fill out the form to reserve your chosen vehicle.</p>
+                </div>
+            </div>
+
+            <div class="booking-layout">
+                <div class="box">
+                    <div id="formNotice" class="notice"></div>
+
+                    <form id="bookingForm">
+                        <input type="hidden" id="editingId">
+
+                        <div class="form-grid">
+                            <div class="field full">
+                                <label for="customerName">Full Name</label>
+                                <input type="text" id="customerName" required placeholder="Enter your name">
+                            </div>
+
+                            <div class="field">
+                                <label for="email">Email Address</label>
+                                <input type="email" id="email" required placeholder="Enter your email">
+                            </div>
+
+                            <div class="field">
+                                <label for="phone">Phone Number</label>
+                                <input type="tel" id="phone" required placeholder="Enter your phone number">
+                            </div>
+
+                            <div class="field full">
+                                <label for="carSelect">Choose a Car</label>
+                                <select id="carSelect" required></select>
+                            </div>
+
+                            <div class="field">
+                                <label for="pickupDate">Pickup Date</label>
+                                <input type="date" id="pickupDate" required>
+                            </div>
+
+                            <div class="field">
+                                <label for="returnDate">Return Date</label>
+                                <input type="date" id="returnDate" required>
+                            </div>
+
+                            <div class="field full">
+                                <label for="notes">Additional Notes</label>
+                                <textarea id="notes" rows="3" placeholder="Optional notes"></textarea>
+                            </div>
+                        </div>
+
+                        <div class="summary">
+                            <div class="summary-row">
+                                <span>Daily Rate</span>
+                                <strong id="dailyRate">₱0</strong>
+                            </div>
+                            <div class="summary-row">
+                                <span>Rental Duration</span>
+                                <strong id="duration">0 days</strong>
+                            </div>
+                            <div class="summary-row summary-total">
+                                <span>Total Price</span>
+                                <strong id="totalPrice">₱0</strong>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn" id="submitBtn">Confirm Booking</button>
+                        <button type="button" class="btn secondary" id="resetBtn">Clear Form</button>
+
+                        <p class="hint">Demo project only. No real payment or reservation is made.</p>
+                    </form>
+                </div>
+
+                <div class="box">
+                    <h3>How It Works</h3>
+                    <div class="feature">
+                        <strong>01 — Choose a Car</strong>
+                        Browse the available sports cars and select your favorite.
+                    </div>
+                    <br>
+                    <div class="feature">
+                        <strong>02 — Select Your Dates</strong>
+                        Choose your pickup and return dates.
+                    </div>
+                    <br>
+                    <div class="feature">
+                        <strong>03 — Confirm Your Booking</strong>
+                        Submit the form and see your booking in My Bookings.
+                    </div>
+                    <p class="hint">Your bookings are saved in this browser.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="my-bookings">
+        <div class="container">
+            <div class="section-heading">
+                <div>
+                    <h2>My Bookings</h2>
+                    <p>View, edit, or cancel your reservations.</p>
+                </div>
+            </div>
+
+            <div class="toolbar">
+                <input type="search" id="searchBookings" placeholder="Search bookings...">
+                <button class="btn secondary" id="clearSearch" type="button">Clear Search</button>
+            </div>
+
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Reference</th>
+                            <th>Customer</th>
+                            <th>Car</th>
+                            <th>Rental Dates</th>
+                            <th>Total</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="bookingRows"></tbody>
+                </table>
+                <div class="empty" id="emptyBookings">
+                    No bookings yet. Make your first reservation!
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="about">
+        <div class="container">
+            <div class="section-heading">
+                <div>
+                    <h2>About ZeroBoost</h2>
+                    <p>Your next drive starts here.</p>
+                </div>
+            </div>
+
+            <div class="features">
+                <div class="feature">
+                    <strong>Easy Booking</strong>
+                    Book your favorite sports car using a simple form.
+                </div>
+                <div class="feature">
+                    <strong>Clear Pricing</strong>
+                    Check the daily rate and estimated total before booking.
+                </div>
+                <div class="feature">
+                    <strong>Manage Bookings</strong>
+                    View, edit, and cancel your reservations.
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
+
+<div class="details-overlay" id="carDetailsModal">
+    <div class="details-panel">
+        <button class="details-close" id="closeDetails" type="button">&times;</button>
+
+        <div class="details-image-wrap">
+            <img id="detailImage" src="" alt="Car image">
+        </div>
+
+        <div class="details-content">
+            <div class="eyebrow">Vehicle Details</div>
+            <h2 id="detailName"></h2>
+            <p class="details-type" id="detailType"></p>
+            <p class="details-description" id="detailDescription"></p>
+
+            <div class="details-specs" id="detailSpecs"></div>
+
+            <div class="details-price-row">
+                <div>
+                    <span class="muted-label">Rental Price</span>
+                    <strong id="detailPrice"></strong>
+                    <small>/ day</small>
+                </div>
+                <button class="btn" id="detailBookButton" type="button">Book This Car</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<footer>
+    <div class="container footer-row">
+        <div>
+            <strong class="logo">ZERO<span>BOOST</span></strong>
+            <br>Sports Car Rental Booking System
+        </div>
+        <div>Final Project | HTML, CSS and JavaScript</div>
+    </div>
+</footer>
+
+<script src="kr.js"></script>
+</body>
+</html>
